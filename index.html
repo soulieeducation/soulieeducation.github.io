@@ -240,6 +240,9 @@ header.site.scrolled{border-bottom-color:var(--line)}
 .ev .date .m{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .ev .date .d{font-family:var(--font-display);font-weight:800;font-size:2.1rem;line-height:1}
 .ev .date .w{font-size:.75rem;font-weight:600;opacity:.85}
+.ev .date.soon{padding:14px 6px;line-height:1.25}
+.ev .date.soon svg{width:26px;height:26px;display:block;margin:0 auto 8px}
+.ev .ev-desc{margin:0;color:var(--muted);font-size:.95rem}
 .ev .body{display:flex;flex-direction:column;gap:6px}
 .ev .tags{display:flex;gap:8px;flex-wrap:wrap}
 .ev h3{font-size:1.2rem}
@@ -781,7 +784,7 @@ footer{border-top:1.5px solid var(--line);margin-top:24px}
     <p class="lede">Online workshops for parents and educators, and in-person family events at libraries and community spaces. Most events are free.</p>
   </div>
   <div class="wrap pb">
-        <div class="filters" role="group" aria-label="Filter events" hidden>
+        <div class="filters" role="group" aria-label="Filter events">
       <button aria-pressed="true" data-ef="all">All events</button>
       <button aria-pressed="false" data-ef="online">Online</button>
       <button aria-pressed="false" data-ef="inperson">In person</button>
@@ -793,24 +796,20 @@ footer{border-top:1.5px solid var(--line);margin-top:24px}
       <span class="eyebrow">How it works</span>
       <div class="how" style="margin-top:20px">
         <div><span class="n">1</span><h3 class="h3" style="font-size:1.1rem">Pick an event</h3><p>Each listing shows who it's for, where it happens, and whether it's online or in person.</p></div>
-        <div><span class="n">2</span><h3 class="h3" style="font-size:1.1rem">Register</h3><p>Fill in a short form. For online events, we email the video link a day before.</p></div>
+        <div><span class="n">2</span><h3 class="h3" style="font-size:1.1rem">Get notified</h3><p>Leave your name and email. We'll send the date, and for online events the video link, once it's set.</p></div>
         <div><span class="n">3</span><h3 class="h3" style="font-size:1.1rem">Join and take home</h3><p>Every workshop comes with a free printable so you can keep practicing at home or in class.</p></div>
       </div>
     </div>
 
-    <div class="two section" style="padding-bottom:0" id="register" hidden>
-      <div class="stack"><span class="eyebrow">Register</span><h2 class="h2">Save your spot.</h2><p class="lede">We only ask for what we need to send you the details. You don't need to share anything about your child.</p></div>
-      <form class="card" data-preview>
-        <div class="field"><label for="ev-select">Event</label><select id="ev-select"></select></div>
+    <div class="two section" style="padding-bottom:0" id="register">
+      <div class="stack"><span class="eyebrow">Get notified</span><h2 class="h2">Be the first to know.</h2><p class="lede">Pick a workshop and leave your name and email. We'll let you know as soon as the date is set. You don't need to share anything about your child.</p></div>
+      <form class="card" data-mailto="Workshop notification">
+        <div class="field"><label for="ev-select">Workshop</label><select id="ev-select"></select></div>
         <div class="row2">
           <div class="field"><label for="ev-name">Name</label><input id="ev-name" required autocomplete="name"></div>
           <div class="field"><label for="ev-email">Email</label><input id="ev-email" type="email" required autocomplete="email"></div>
         </div>
-        <div class="row2">
-          <div class="field"><label for="ev-adults">Adults attending</label><select id="ev-adults"><option>1</option><option>2</option><option>3</option></select></div>
-          <div class="field"><label for="ev-kids">Children (in person)</label><select id="ev-kids"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
-        </div>
-        <button class="btn primary" type="submit" style="justify-self:start">Register</button>
+        <button class="btn primary" type="submit" style="justify-self:start">Notify me</button>
       </form>
     </div>
   </div>
@@ -1373,7 +1372,7 @@ footer{border-top:1.5px solid var(--line);margin-top:24px}
   document.querySelectorAll('form[data-mailto]').forEach(f=>f.addEventListener('submit',e=>{
     e.preventDefault();
     const lines=[...f.querySelectorAll('input,select,textarea')].map(el=>{ const l=f.querySelector('label[for="'+el.id+'"]'); return (l?l.textContent.trim():el.id)+': '+el.value; });
-    const topic=f.querySelector('select'); const subj=f.dataset.mailto+(topic&&f.dataset.mailto==='Website message'?' – '+topic.value:'');
+    const sel=f.querySelector('select'); const subj=f.dataset.mailto+(sel?' – '+sel.options[sel.selectedIndex].text:'');
     location.href='mailto:soulieeducation@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n\n'));
     let m=f.querySelector('.form-msg'); if(!m){ m=document.createElement('p'); m.className='form-msg'; m.setAttribute('role','status'); f.appendChild(m); }
     m.innerHTML='Your email app should open with your message ready to send. If it doesn\'t, please email us at <a href="mailto:soulieeducation@gmail.com">soulieeducation@gmail.com</a>.';
@@ -1387,28 +1386,29 @@ footer{border-top:1.5px solid var(--line);margin-top:24px}
     cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
     tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>'
   };
-  const E_SAMPLE=[
-    {id:'e1',m:'Nov',d:'7',w:'Sat',t:'Big Feelings at Home: A Parent Workshop',f:'online',aud:'Parents & caregivers',grp:'families',time:'10:00–11:00 AM PT',where:'Zoom',price:'Free'},
-    {id:'e2',m:'Nov',d:'14',w:'Sat',t:'Family Talk Chips Afternoon',f:'inperson',aud:'Families with kids 5–10',grp:'families',time:'2:00–3:30 PM',where:'Local public library, Bay Area',price:'Free'},
-    {id:'e3',m:'Nov',d:'19',w:'Thu',t:'Make Your Own Talk Chips with AI',f:'online',aud:'Parents & caregivers',grp:'families',time:'7:00–8:00 PM PT',where:'Zoom',price:'Free'},
-    {id:'e4',m:'Dec',d:'3',w:'Thu',t:'Bringing SEL into Morning Meeting',f:'online',aud:'K–2 educators',grp:'educators',time:'4:00–5:00 PM PT',where:'Zoom',price:'Free'},
-    {id:'e5',m:'Dec',d:'12',w:'Sat',t:'Mindful Story Time',f:'inperson',aud:'Kids 4–7 with a grown-up',grp:'families',time:'10:30–11:15 AM',where:'Community center, Bay Area',price:'Free'},
+  const E=[
+    {id:'e1',t:'Big Feelings at Home: A Parent Workshop',f:'online',aud:'Parents & caregivers',grp:'families',desc:'What is going on when kids melt down, and simple ways to help them name big feelings and calm down.'},
+    {id:'e2',t:'Beyond Fidget Toys: Choosing Sensory Tools That Help',f:'online',aud:'Parents & caregivers',grp:'families',desc:'Do fidgets really help kids focus? How to choose sensory tools that support attention instead of distracting from it.'},
+    {id:'e3',t:'How to Listen So Kids Will Talk',f:'online',aud:'Parents & caregivers',grp:'families',desc:'Active listening skills that help children open up about their day, their worries, and their wins.'},
+    {id:'e4',t:'Make Your Own SEL Talk Chips with AI',f:'online',aud:'Parents & caregivers',grp:'families',desc:'Use free AI tools to create conversation chips made for your own family, step by step.'},
+    {id:'e5',t:'Family Talk Chips Afternoon',f:'inperson',aud:'Kids & grown-ups together',grp:'families',desc:'Play SEL Talk Chips together and practice sharing, listening, and taking turns as a family.'},
+    {id:'e6',t:'Bringing SEL into Morning Meeting',f:'online',aud:'K–2 teachers',grp:'educators',desc:'Simple routines and talk prompts that bring social-emotional learning into the first minutes of the school day.'},
   ];
-  const E=[];
   const fmtLabel={online:'Online',inperson:'In person'};
   function evHTML(e){
     const on=e.f==='online';
     return `<article class="ev" style="--dbg:${on?'var(--teal-soft)':'var(--orange-soft)'};--dfg:${on?'var(--teal)':'var(--orange)'}">
-      <div class="date"><div class="m">${e.m}</div><div class="d">${e.d}</div><div class="w">${e.w}</div></div>
+      <div class="date soon">${on?ico.cam:ico.pin}<div class="m">Coming soon</div></div>
       <div class="body"><div class="tags"><span class="fmt ${e.f}">${fmtLabel[e.f]}</span><span class="fmt aud">${e.aud}</span></div>
         <h3 class="h3">${e.t}</h3>
-        <div class="info"><span>${ico.clock}${e.time}</span><span>${on?ico.cam:ico.pin}${e.where}</span><span>${ico.tag}${e.price}</span></div></div>
-      <div class="act"><a class="btn small primary" href="#events" data-go="events" data-anchor="register" data-event="${e.id}">Register <span class="arr">→</span></a></div>
+        <p class="ev-desc">${e.desc}</p>
+        <div class="info"><span>${ico.clock}Dates to be announced</span><span>${ico.tag}Free</span></div></div>
+      <div class="act"><a class="btn small primary" href="#events" data-go="events" data-anchor="register" data-event="${e.id}">Get notified <span class="arr">→</span></a></div>
     </article>`;
   }
   const emptyEv='<div class="ev-empty"><h3 class="h3">Our first workshops are coming soon.</h3><p>Online parent workshops and in-person family events are being scheduled now. Subscribe below or check back for dates.</p><form class="news" data-preview style="margin-top:6px"><label class="sr" for="evnews">Email address</label><input id="evnews" type="email" placeholder="you@example.com" required><button class="btn primary" type="submit">Notify me</button></form></div>';
   const evSel=document.getElementById('ev-select');
-  evSel.innerHTML=E.map(e=>`<option value="${e.id}">${e.m} ${e.d} · ${e.t}</option>`).join('');
+  evSel.innerHTML=E.map(e=>`<option value="${e.id}">${e.t}</option>`).join('');
   document.getElementById('homeEvents').innerHTML=E.length?E.slice(0,3).map(evHTML).join(''):emptyEv; bindForms(document.getElementById('homeEvents'));
   const evList=document.getElementById('eventList');
   function renderEv(f){ const list=E.filter(e=>f==='all'||e.f===f||e.grp===f); evList.innerHTML=list.length?list.map(evHTML).join(''):emptyEv; bindForms(evList); }
