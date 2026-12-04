@@ -1238,7 +1238,7 @@ footer{border-top:1.5px solid var(--line);margin-top:24px}
     <div class="two">
       <div class="stack">
         <dl class="facts">
-                    <dt>Email</dt><dd><a href="mailto:zybetty98@gmail.com">zybetty98@gmail.com</a></dd>
+                    <dt>Email</dt><dd><a href="mailto:soulieeducation@gmail.com">soulieeducation@gmail.com</a></dd>
           <dt>Based in</dt><dd>California</dd>
         </dl>
         <p class="note">We work with schools, libraries, and community spaces, so we don't have a public office address.</p>
@@ -1289,7 +1289,7 @@ footer{border-top:1.5px solid var(--line);margin-top:24px}
     <div class="stack" style="gap:12px">
       <a class="brand" href="#home" data-go="home" style="font-size:1.2rem"><svg viewBox="-22 -22 44 44" aria-hidden="true" style="width:32px;height:32px"><use href="#soulie-mark" x="-22" y="-22" width="44" height="44"/></svg><span>Soulie<small>Education</small></span></a>
       <p style="color:var(--muted);max-width:34ch">Small feelings. Big growth. Social-emotional learning for children, families, and educators.</p>
-      <p style="margin:0"><a href="mailto:zybetty98@gmail.com">zybetty98@gmail.com</a></p>
+      <p style="margin:0"><a href="mailto:soulieeducation@gmail.com">soulieeducation@gmail.com</a></p>
       <form class="news" data-preview style="margin-top:6px">
         <label for="news1" class="sr">Email address</label>
         <input id="news1" type="email" placeholder="Your email" required>
@@ -1344,7 +1344,7 @@ footer{border-top:1.5px solid var(--line);margin-top:24px}
   function bindForms(root){ root.querySelectorAll('form[data-preview]:not([data-bound])').forEach(f=>{f.dataset.bound='1';f.addEventListener('submit',e=>{
     e.preventDefault();
     let m=f.querySelector('.form-msg'); if(!m){ m=document.createElement('p'); m.className='form-msg'; m.setAttribute('role','status'); f.appendChild(m); }
-    m.innerHTML='Online sign-up isn\'t open yet. Please email us at <a href="mailto:zybetty98@gmail.com">zybetty98@gmail.com</a> and we\'ll add you.';
+    m.innerHTML='Online sign-up isn\'t open yet. Please email us at <a href="mailto:soulieeducation@gmail.com">soulieeducation@gmail.com</a> and we\'ll add you.';
   });}); }
   bindForms(document);
 
@@ -1353,9 +1353,9 @@ footer{border-top:1.5px solid var(--line);margin-top:24px}
     e.preventDefault();
     const lines=[...f.querySelectorAll('input,select,textarea')].map(el=>{ const l=f.querySelector('label[for="'+el.id+'"]'); return (l?l.textContent.trim():el.id)+': '+el.value; });
     const topic=f.querySelector('select'); const subj=f.dataset.mailto+(topic&&f.dataset.mailto==='Website message'?' – '+topic.value:'');
-    location.href='mailto:zybetty98@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n\n'));
+    location.href='mailto:soulieeducation@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n\n'));
     let m=f.querySelector('.form-msg'); if(!m){ m=document.createElement('p'); m.className='form-msg'; m.setAttribute('role','status'); f.appendChild(m); }
-    m.innerHTML='Your email app should open with your message ready to send. If it doesn\'t, please email us at <a href="mailto:zybetty98@gmail.com">zybetty98@gmail.com</a>.';
+    m.innerHTML='Your email app should open with your message ready to send. If it doesn\'t, please email us at <a href="mailto:soulieeducation@gmail.com">soulieeducation@gmail.com</a>.';
   }));
 
 
